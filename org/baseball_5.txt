@@ -1,0 +1,8 @@
+Version 5
+
+Changes:
+- After each completed game, display that game's elapsed time.
+- Show the latest ranking and all game records immediately after the game is saved.
+
+Reason:
+- Let the player review the game duration and current standings before starting another game.

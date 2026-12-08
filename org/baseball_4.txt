@@ -1,0 +1,10 @@
+Version 4
+
+Changes:
+- Record each game's start time, end time, and elapsed duration.
+- Sort best records and all game records by elapsed time, then attempts.
+- Keep wins and losses in All Game Records; place records without elapsed time after timed records.
+- Show only the end time in YYMMDD:HH:MM format, using played_at for older records.
+
+Reason:
+- Make elapsed-time ranking consistent and show the full game history in ranking order.
