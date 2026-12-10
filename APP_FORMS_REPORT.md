@@ -100,3 +100,5 @@
 ## 결론
 
 현재 프로젝트는 브라우저 웹앱으로 계속 사용할 수 있고, Windows 앱이나 휴대폰 앱 형태로 확장하는 것도 가능하다. 화면과 게임 로직 재사용을 우선하면 **Windows용 WebView 앱** 또는 **모바일 PWA**가 현실적인 첫 단계다. 가장 먼저 확정해야 할 것은 앱 아이콘의 유무보다 **대상 기기, 오프라인 요구, 기록을 기기별로 보관할지 공유할지**다.
+
+Windows 앱 패키지 크기와 WebView2 Runtime 배포 방식은 [Windows 앱 및 WebView2 상세 보고서](./WINDOWS_APP_WEBVIEW2_REPORT.md)를, 휴대폰 앱의 방식별 크기 추정은 [휴대폰 앱 추가 용량 예측 보고서](./PHONE_APP_SIZE_REPORT.md)를 참고한다. 오프라인 설계·구현·배포 단계는 [휴대폰 앱 개발 상세 보고서](./PHONE_APP_DEVELOPMENT_REPORT.md)에 정리했다.

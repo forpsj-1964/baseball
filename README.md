@@ -26,4 +26,4 @@ Game records are stored in `baseball_records.json` beside the game source. The w
 .\.venv\Scripts\python.exe -m unittest test_web_app.py
 ```
 
-For a comparison of browser, Windows desktop, and phone app options, see [APP_FORMS_REPORT.md](./APP_FORMS_REPORT.md).
+For a comparison of browser, Windows desktop, and phone app options, see [APP_FORMS_REPORT.md](./APP_FORMS_REPORT.md). For Windows packaging and WebView2 details, see [WINDOWS_APP_WEBVIEW2_REPORT.md](./WINDOWS_APP_WEBVIEW2_REPORT.md). For phone app size estimates, see [PHONE_APP_SIZE_REPORT.md](./PHONE_APP_SIZE_REPORT.md); for offline design, implementation, sizing, and distribution, see [PHONE_APP_DEVELOPMENT_REPORT.md](./PHONE_APP_DEVELOPMENT_REPORT.md).
