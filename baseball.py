@@ -1,4 +1,4 @@
-"""Fifth numbered revision of the baseball game."""
+"""Seventh numbered revision of the baseball game."""
 
 import json
 import random
@@ -9,7 +9,7 @@ from pathlib import Path
 
 CHARACTERS = "0123456789abcdefghijklmnopqrstuvwxyz"
 MAX_ATTEMPTS = 20
-VERSION = 5
+VERSION = 7
 RECORDS_FILE = Path(__file__).with_name("baseball_records.json")
 
 

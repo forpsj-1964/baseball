@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a30">
+  <title>Number Baseball</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='plain-background-1') }}">
+  <script src="{{ url_for('static', filename='app.js', v='plain-background-1') }}" defer></script>
+</head>
+<body>
+  <main class="layout" data-max-attempts="{{ max_attempts }}">
+    <header class="topbar">
+      <a class="brand" href="/">NUMBER<span>BASEBALL</span></a>
+      <span class="game-tag">WEB GAME · V{{ version }}</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">THREE-CHARACTER CHALLENGE</div>
+      <h1>숫자 야구</h1>
+      <p>0-9, a-z에서 서로 다른 세 문자를 맞혀 보세요.</p>
+    </section>
+
+    <nav class="records-actions" aria-label="순위 및 기록">
+      <button id="open-ranking-dialog" class="button button-secondary" type="button">오늘 순위</button>
+      <button id="open-history-dialog" class="button button-secondary" type="button">전체 순위</button>
+    </nav>
+
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="card-heading">
+        <div>
+          <div class="eyebrow">YOUR GAME</div>
+          <h2 id="game-title">게임 플레이</h2>
+        </div>
+        <span class="attempt-counter" id="attempt-counter">0 / {{ max_attempts }}</span>
+      </div>
+
+      <button id="open-start-dialog" class="button button-primary start-trigger"
+              type="button" disabled>게임 시작</button>
+      <p id="page-message" class="message" role="status" aria-live="polite" hidden></p>
+      <dialog id="start-dialog" class="start-dialog">
+        <form id="start-form" class="start-form">
+          <div class="eyebrow">NEW GAME</div>
+          <h3>사용자 ID</h3>
+          <label for="user-id">기록에 표시할 ID를 입력하세요.</label>
+          <input id="user-id" name="user_id" type="text" maxlength="40"
+                 autocomplete="nickname" placeholder="사용자 ID 입력" required>
+          <div class="dialog-actions">
+            <button id="cancel-start" class="button button-secondary"
+                    type="button">취소</button>
+            <button id="submit-start" class="button button-primary" type="submit">시작</button>
+          </div>
+          <p id="start-message" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </dialog>
+
+      <div id="game-area" hidden>
+        <div class="player-line">
+          <span>PLAYER</span>
+          <strong id="player-name"></strong>
+        </div>
+        <div class="play-grid">
+          <div class="play-controls">
+            <form id="guess-form" class="guess-form">
+              <label for="guess-input">추측 입력</label>
+              <div class="form-row">
+                <input id="guess-input" name="guess" type="text" maxlength="3"
+                       pattern="[0-9a-zA-Z]{3}" autocomplete="off"
+                       autocapitalize="off" spellcheck="false"
+                       placeholder="예: 4a9" required>
+                <button class="button button-primary" type="submit">확인</button>
+              </div>
+              <p class="hint">서로 다른 문자 세 개 · 0-9, a-z</p>
+            </form>
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+
+            <aside class="hit-panel" aria-label="최근 히트 추측">
+              <div class="section-label">최근 HIT 추측</div>
+              <div id="hit-slots" class="hit-slots"></div>
+              <p>히트가 포함된 최근 세 추측</p>
+            </aside>
+          </div>
+
+          <section class="attempt-board" aria-label="1회부터 20회까지 추측 기록">
+            <div class="attempt-board-heading">
+              <div class="section-label">회차별 추측</div>
+              <span>1–{{ max_attempts }}회</span>
+            </div>
+            <ol id="attempt-list" class="attempt-list"></ol>
+          </section>
+        </div>
+      </div>
+      <div id="result-area" class="result-area" hidden>
+        <div id="result-title" class="result-title"></div>
+        <p id="result-details"></p>
+        <button id="restart-button" class="button button-secondary" type="button">다시 하기</button>
+      </div>
+    </section>
+
+    <dialog id="ranking-dialog" class="records-dialog" aria-labelledby="ranking-title">
+      <article class="record-card">
+        <div class="card-heading">
+          <div>
+            <div class="eyebrow">TOP PLAYERS</div>
+            <h2 id="ranking-title">오늘 순위</h2>
+          </div>
+          <button id="close-ranking-dialog" class="button button-secondary" type="button">닫기</button>
+        </div>
+        <p id="ranking-date" class="ranking-date"></p>
+        <p id="ranking-notice" class="dialog-notice" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>사용자</th><th>시간</th><th>시도</th></tr></thead>
+            <tbody id="ranking-body"></tbody>
+          </table>
+        </div>
+        <p id="ranking-empty" class="empty-note" hidden>아직 승리 기록이 없습니다.</p>
+      </article>
+    </dialog>
+
+    <dialog id="history-dialog" class="records-dialog history-dialog"
+            aria-labelledby="history-title">
+      <article class="record-card">
+        <div class="card-heading">
+          <div>
+            <div class="eyebrow">ALL GAMES</div>
+            <h2 id="history-title">전체 기록</h2>
+          </div>
+          <button id="close-history-dialog" class="button button-secondary" type="button">닫기</button>
+        </div>
+        <p id="history-notice" class="dialog-notice" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>사용자</th><th>시간</th><th>시도</th><th>결과</th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+        <p id="history-empty" class="empty-note" hidden>저장된 게임 기록이 없습니다.</p>
+      </article>
+    </dialog>
+    <footer>
+      <p>기록은 이 컴퓨터의 baseball_records.json에 저장됩니다.</p>
+    </footer>
+  </main>
+</body>
+</html>

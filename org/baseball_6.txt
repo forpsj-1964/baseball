@@ -1,0 +1,11 @@
+Version 6
+
+Changes:
+- Move today's ranking and all-game records into popup dialogs with dedicated buttons.
+- Automatically show today's ranking when a game ends.
+- Replace the static blurred stadium background with clear, dimmed baseball illustrations that crossfade and move during play.
+- Add original local SVG artwork released under CC0 1.0.
+
+Reason:
+- Make rankings easier to access and keep the game screen focused.
+- Provide an animated baseball-themed background that remains readable behind gameplay.

@@ -1,0 +1,12 @@
+Version 7
+
+Changes:
+- Remove the background illustrations, their rotating preload/animation, and unused image assets from the web app.
+- Add APP_FORMS_REPORT.md comparing browser, Windows desktop, and phone app forms.
+- Increase the game version from 6 to 7 for this saved revision.
+
+Reason:
+- The background artwork added asset size but had little visual impact.
+- Document the app options and project-specific considerations before choosing a distribution format.
+
+Gameplay rules and the JSON game-record format are unchanged.

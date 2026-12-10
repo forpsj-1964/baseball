@@ -1,6 +1,6 @@
 # GitHub 계정·저장소 안내
 
-확인 기준일: 2026-12-08
+확인 기준일: 2026-12-10
 
 ## 확인된 공개 정보
 
@@ -8,17 +8,17 @@
 - 저장소: [forpsj-1964/baseball](https://github.com/forpsj-1964/baseball)
 - 공개 여부: Public
 - 기본 브랜치: `main`
-- 저장된 현재 프로그램: `baseball.py`, Version 5
-- Version 5 보관본: `org/baseball_5.py`
-- 최근 프로젝트 저장 커밋: [9f0b994](https://github.com/forpsj-1964/baseball/commit/9f0b9948ca5490d2d2bebe749728b7996825f31d)
+- 저장된 현재 프로그램: `baseball.py`, Version 7
+- Version 7 보관본: `org/baseball_7.py`
+- 최신 프로젝트 커밋은 저장소 `main` 브랜치의 커밋 이력에서 확인할 수 있습니다.
 
-저장소에는 소스와 버전 보관 파일, `AGENTS.md`, `baseball_records.json`이 포함되어 있습니다. 요청에 따라 게임 기록 JSON도 업로드했습니다. `.venv`와 `__pycache__`는 업로드하지 않았습니다.
+저장소에는 소스, 웹앱, 버전 보관 파일, 테스트, `AGENTS.md`, `baseball_records.json`이 포함되어 있습니다. 게임 기록 JSON은 기존 요청에 따라 저장소에 포함되어 있습니다. `.venv`와 `__pycache__`는 업로드하지 않습니다.
 
 ## GitHub에서 확인되는 활동
 
 - 저장소 생성 시각은 GitHub 기록 기준 2026-12-08 05:45 UTC (한국 시간 14:45)입니다.
 - 초기 커밋 `7ebddffa`는 계정 `forpsj-1964` 작성자로 기록되어 있으며, README에는 `# baseball`이 있습니다.
-- Version 5 프로젝트 커밋 `9f0b994`는 2026-12-08 05:49 UTC (한국 시간 14:49)에 `main` 브랜치로 push 되었습니다.
+- Version 5 프로젝트 커밋 `9f0b994`는 2026-12-08 05:49 UTC (한국 시간 14:49)에 `main` 브랜치로 push 되었습니다. 이후 버전은 현재 `main` 브랜치의 최신 커밋을 확인하세요.
 - 초기 커밋 메타데이터에는 공개된 작성자 이메일 정보가 포함되어 있습니다. 주소는 여기 반복하지 않습니다. 최근 프로젝트 커밋은 GitHub no-reply 주소를 사용했습니다.
 - GitHub 기록으로 저장소 및 커밋 상태는 확인했지만, 초기 저장소·README를 웹사이트에서 만들었는지 Git 명령으로 만들었는지는 확인할 수 없습니다.
 - 계정의 비밀번호, 2단계 인증 상태, 복구 수단, 로그인 세션, 토큰 등 비공개 계정 설정은 확인하지 않았습니다.
@@ -65,10 +65,21 @@ git pull origin main
 ### 개별 파일 다운로드 및 실행
 
 - [현재 실행 파일 `baseball.py` 원문](https://raw.githubusercontent.com/forpsj-1964/baseball/main/baseball.py)
-- Python 3.7 이상이 필요합니다.
+- 웹앱은 Python 3.9 이상과 `requirements.txt`의 Flask 의존성이 필요합니다.
 - Linux/macOS: `python3 baseball.py`
 - Windows: `py -3 baseball.py` (또는 설치된 Python에 연결된 `python baseball.py`)
 - 기존 게임 기록을 유지하려면 `baseball_records.json`도 스크립트와 같은 폴더에 두세요. 프로그램은 이 폴더에 기록을 저장하므로 쓰기 권한이 필요합니다.
+
+### 웹앱 실행
+
+프로젝트를 복제한 뒤 의존성을 설치하고 실행합니다.
+
+```shell
+python -m pip install -r requirements.txt
+python web_app.py
+```
+
+브라우저에서 `http://127.0.0.1:5000`으로 접속합니다. 기본 설정은 로컬 컴퓨터에서만 접속할 수 있습니다. Windows에서는 `py -m pip install -r requirements.txt` 및 `py web_app.py`를 사용할 수 있습니다.
 
 ## 참고
 
